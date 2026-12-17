@@ -62,7 +62,12 @@ public class ProblemAdvice {
   public ResponseEntity<ProblemResponse> tratarRegraDeNegocio(
       ErroDeNegocio erro, HttpServletRequest request) {
     return resposta(
-        request, erro.getStatus(), erro.getCode(), erro.getTitle(), erro.getMessage(), List.of());
+        request,
+        erro.getStatus(),
+        erro.getCode(),
+        erro.getTitle(),
+        erro.getMessage(),
+        erro.getErrors());
   }
 
   @ExceptionHandler(AccessDeniedException.class)

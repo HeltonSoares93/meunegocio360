@@ -5,6 +5,7 @@ import br.com.meunegocio360.core.cliente.domain.ClienteRepositorio;
 import br.com.meunegocio360.core.cliente.domain.ConflitoCliente;
 import br.com.meunegocio360.core.cliente.domain.PaginaClientes;
 import br.com.meunegocio360.core.cliente.domain.SituacaoCliente;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.hibernate.exception.ConstraintViolationException;
@@ -69,6 +70,11 @@ public class ClienteRepositorioJpa implements ClienteRepositorio {
   public Optional<Cliente> buscarPorDocumentoEEmpresaExcetoId(
       String documento, UUID empresaId, UUID id) {
     return repository.findByDocumentoAndEmpresaIdAndIdNot(documento, empresaId, id);
+  }
+
+  @Override
+  public List<UUID> buscarIdsPorNome(UUID empresaId, String nome) {
+    return repository.buscarIdsPorNome(empresaId, nome);
   }
 
   @Override

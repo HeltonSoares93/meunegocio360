@@ -15,15 +15,15 @@ public interface SpringDataFornecedorRepository extends JpaRepository<Fornecedor
       value =
           "select f from Fornecedor f where f.empresaId = :empresaId "
               + "and (:ativo is null or f.ativo = :ativo) "
-              + "and (:busca = '' or function('translate', lower(f.nome), "
-              + "'áàãâäéèêëíìîïóòõôöúùûüç', 'aaaaaeeeeiiiiooooouuuuc') "
+              + "and (:busca = '' or cast(function('translate', lower(f.nome), "
+              + "'áàãâäéèêëíìîïóòõôöúùûüç', 'aaaaaeeeeiiiiooooouuuuc') as string) "
               + "like concat('%', :busca, '%') "
               + "or (:buscaDocumento <> '' and f.documento like concat('%', :buscaDocumento, '%')))",
       countQuery =
           "select count(f) from Fornecedor f where f.empresaId = :empresaId "
               + "and (:ativo is null or f.ativo = :ativo) "
-              + "and (:busca = '' or function('translate', lower(f.nome), "
-              + "'áàãâäéèêëíìîïóòõôöúùûüç', 'aaaaaeeeeiiiiooooouuuuc') "
+              + "and (:busca = '' or cast(function('translate', lower(f.nome), "
+              + "'áàãâäéèêëíìîïóòõôöúùûüç', 'aaaaaeeeeiiiiooooouuuuc') as string) "
               + "like concat('%', :busca, '%') "
               + "or (:buscaDocumento <> '' and f.documento like concat('%', :buscaDocumento, '%')))")
   Page<Fornecedor> listar(

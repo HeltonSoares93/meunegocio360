@@ -1,6 +1,7 @@
 package br.com.meunegocio360.core.cliente.infra.persistence;
 
 import br.com.meunegocio360.core.cliente.domain.Cliente;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.data.domain.Page;
@@ -34,4 +35,12 @@ public interface SpringDataClienteRepository extends JpaRepository<Cliente, UUID
   Optional<Cliente> findByDocumentoAndEmpresaId(String documento, UUID empresaId);
 
   Optional<Cliente> findByDocumentoAndEmpresaIdAndIdNot(String documento, UUID empresaId, UUID id);
+
+  @Query(
+      value =
+          "SELECT c.id FROM cliente c "
+              + "WHERE c.empresa_id = :empresaId "
+              + "AND unaccent(lower(c.nome)) LIKE unaccent(lower('%' || :nome || '%'))",
+      nativeQuery = true)
+  List<UUID> buscarIdsPorNome(@Param("empresaId") UUID empresaId, @Param("nome") String nome);
 }

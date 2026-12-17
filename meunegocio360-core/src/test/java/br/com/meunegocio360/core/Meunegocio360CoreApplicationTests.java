@@ -1,10 +1,9 @@
 package br.com.meunegocio360.core;
 
+import br.com.meunegocio360.core.support.IntegrationTestBase;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class Meunegocio360CoreApplicationTests {
+class Meunegocio360CoreApplicationTests extends IntegrationTestBase {
 
   @Test
   void contextLoads() {}
