@@ -20,6 +20,11 @@ export const navigationItems = Object.freeze([
     profiles: [ACCESS_PROFILES.ADMIN, ACCESS_PROFILES.COMMERCIAL_OPERATOR],
   },
   {
+    label: 'Vendas',
+    to: '/vendas',
+    profiles: [ACCESS_PROFILES.ADMIN, ACCESS_PROFILES.COMMERCIAL_OPERATOR],
+  },
+  {
     label: 'Fornecedores',
     to: '/fornecedores',
     profiles: [ACCESS_PROFILES.ADMIN, ACCESS_PROFILES.FINANCIAL_OPERATOR],

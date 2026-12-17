@@ -18,7 +18,7 @@ O Vite encaminha `/api` para `http://localhost:8080`; o frontend usa a URL relat
 
 O módulo de clientes está disponível em `/clientes` para os perfis `ADMIN` e `OPERADOR_COMERCIAL`. A rota de apoio do seletor `/dev/cliente-select` é registrada somente no modo de desenvolvimento.
 
-A navegação por perfil, o foco entre rotas, o skip link e o rodapé compartilhado seguem o RF-FE-006. Fornecedores e catálogo só serão exibidos no menu quando seus respectivos módulos forem implementados.
+A navegação por perfil, o foco entre rotas, o skip link e o rodapé compartilhado seguem o RF-FE-006. O módulo de vendas está disponível em `/vendas`, `/vendas/nova` e `/vendas/:id` para os perfis `ADMIN` e `OPERADOR_COMERCIAL`; o `OPERADOR_FINANCEIRO` recebe acesso negado.
 
 ## Comandos
 

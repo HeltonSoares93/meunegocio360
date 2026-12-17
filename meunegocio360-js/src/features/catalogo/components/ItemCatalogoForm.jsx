@@ -1,13 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef, useState } from 'react'
-import { Button, Form, InputGroup } from 'react-bootstrap'
+import { Button, Form } from 'react-bootstrap'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router'
-import {
-  decimalToBrlInput,
-  formatBrlInput,
-} from '../../../shared/lib/currencyFormatting.js'
+import { decimalToBrlInput } from '../../../shared/lib/currencyFormatting.js'
 import { ApiError } from '../../../shared/lib/http.js'
+import { CurrencyInput } from '../../../shared/ui/CurrencyInput.jsx'
 import { ErrorAlert } from '../../../shared/ui/ErrorAlert.jsx'
 import { useBuscaCategorias } from '../hooks/useCatalogo.js'
 import { itemCatalogoSchema } from '../schemas.js'
@@ -404,42 +402,30 @@ function ItemCatalogoForm({
 
           <Form.Group className="col-12 col-md-8 mb-4" controlId="item-preco">
             <Form.Label>Preço</Form.Label>
-            <InputGroup>
-              <InputGroup.Text>R$</InputGroup.Text>
-              <Controller
-                name="preco"
-                control={control}
-                render={({ field }) => (
-                  <Form.Control
-                    {...field}
-                    type="text"
-                    inputMode="decimal"
-                    autoComplete="off"
-                    maxLength={20}
-                    value={field.value || ''}
-                    onChange={(event) =>
-                      field.onChange(formatBrlInput(event.target.value))
-                    }
-                    onBlur={() => {
-                      field.onChange(formatBrlInput(field.value, true))
-                      field.onBlur()
-                    }}
-                    isInvalid={Boolean(errors.preco)}
-                    aria-invalid={Boolean(errors.preco)}
-                    aria-describedby={
-                      errors.preco ? 'item-preco-error' : undefined
-                    }
-                  />
-                )}
-              />
-              <Form.Control.Feedback
-                id="item-preco-error"
-                type="invalid"
-                role={errors.preco ? 'alert' : undefined}
-              >
-                {errors.preco?.message}
-              </Form.Control.Feedback>
-            </InputGroup>
+            <Controller
+              name="preco"
+              control={control}
+              render={({ field }) => (
+                <CurrencyInput
+                  id="item-preco"
+                  inputRef={field.ref}
+                  name={field.name}
+                  value={field.value || ''}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  invalid={Boolean(errors.preco)}
+                  describedBy={errors.preco ? 'item-preco-error' : undefined}
+                />
+              )}
+            />
+            <Form.Control.Feedback
+              id="item-preco-error"
+              type="invalid"
+              className={errors.preco ? 'd-block' : undefined}
+              role={errors.preco ? 'alert' : undefined}
+            >
+              {errors.preco?.message}
+            </Form.Control.Feedback>
           </Form.Group>
         </div>
       </fieldset>
